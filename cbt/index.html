@@ -29,10 +29,11 @@
 <body class="page-cbt">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
-  <header class="cbt-standalone" style="background:#302078;color:#fff;padding:12px 16px"><div style="max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-family:Poppins,Arial,sans-serif">CBT</strong><span style="font-size:.85rem;opacity:.85">Computer-based test</span></div></header>
+  <header class="cbt-standalone" style="background:#302078;color:#fff;padding:12px 16px"><div style="max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-family:Poppins,Arial,sans-serif">CBT</strong><span style="font-size:.85rem;opacity:.85">Computer-based test</span></div></header>
 
   <main id="main">
 <style>
+      main#main{transform:none!important;animation:none!important}
       .cbt{--p:#302078;--lav:#c5b9de;--tl:#16a6a3;--gd:#d5a43b;--bu:#a52d35;--ink:#1d1640;--mute:#5d5680;--bg:#f7f5fc;max-width:1040px;margin-inline:auto;font-family:var(--font-sans,Lato,system-ui,sans-serif);color:var(--ink)}
       .cbt h1,.cbt h2,.cbt h3{font-family:var(--font-display,Poppins,system-ui,sans-serif);color:var(--p);margin:0}
       .cbt-hero{background:linear-gradient(120deg,var(--p) 0%,#4a3aa0 60%,var(--tl) 130%);color:#fff;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -43,7 +44,7 @@
       .cbt-stat b{display:block;font:800 1.5rem var(--font-display,Poppins),system-ui;color:var(--c,var(--p))}
       .cbt-stat span{font-size:.82rem;color:var(--mute)}
       .cbt-tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:14px;box-shadow:0 2px 10px rgba(48,32,120,.06);overflow-x:auto;position:sticky;top:0;z-index:5}
-      .cbt-tab{flex:1;min-width:max-content;border:0;background:transparent;padding:10px 14px;border-radius:10px;font:700 .92rem var(--font-ui,Montserrat),system-ui;color:var(--mute);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}
+      .cbt-tab{flex:1;min-width:max-content;min-height:44px;border:0;background:transparent;padding:10px 14px;border-radius:10px;font:700 .92rem var(--font-ui,Montserrat),system-ui;color:var(--mute);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}
       .cbt-tab:hover{background:var(--bg)}
       .cbt-tab[aria-selected="true"]{background:var(--p);color:#fff}
       .cbt-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -71,10 +72,25 @@
         .cbt-tab{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 8px;min-width:0}
         .cbt-app-body{padding-bottom:90px}
         .cbt-hero{padding:14px}
-        .cbt-stats{grid-template-columns:1fr 1fr}
+        .cbt-stats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:10px -4px;padding:2px 4px 6px;scrollbar-width:none}
+        .cbt-stats::-webkit-scrollbar{display:none}
+        .cbt-stat{flex:0 0 118px;scroll-snap-align:start;padding:10px 12px}
+        .cbt-stat b{font-size:1.25rem}
+        .cbt-explain summary{cursor:pointer}
         .cbt-pane{padding:14px}
         .cbt-bar{grid-template-columns:90px 1fr 36px}
       }
+
+      @media (min-width:900px){
+        .cbt-shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+        .cbt-tabs{flex-direction:column;position:sticky;top:12px;padding:10px;gap:4px}
+        .cbt-tab{justify-content:flex-start;padding:11px 14px;font-size:.95rem}
+        .cbt-tab[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--gd)}
+        .cbt-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+        .cbt-app-body{min-width:0}
+      }
+      .cbt-empty{text-align:center;padding:26px 14px;color:var(--mute)}
+      .cbt-empty b{display:block;color:var(--p);font-size:1.05rem;margin-bottom:4px}
       @media (prefers-reduced-motion:reduce){.cbt-pane,.cbt-bar i,.cbt-toast{animation:none;transition:none}}
     </style>
     <section class="section tight">
@@ -97,18 +113,20 @@
           </div>
           <div class="cbt-stats" id="cbt-stats" aria-live="polite"></div>
 
-          <div class="cbt-tabs" role="tablist" aria-label="CBT sections">
-            <button class="cbt-tab" role="tab" id="t-up" aria-controls="p-up" aria-selected="true" data-tab="up" style="--c:#16a6a3"><span class="dot"></span>Upload</button>
-            <button class="cbt-tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-tab="ai" style="--c:#d5a43b"><span class="dot"></span>AI drafts</button>
-            <button class="cbt-tab" role="tab" id="t-bank" aria-controls="p-bank" aria-selected="false" data-tab="bank" style="--c:#c5b9de"><span class="dot"></span>Bank</button>
-            <button class="cbt-tab" role="tab" id="t-cand" aria-controls="p-cand" aria-selected="false" data-tab="cand" style="--c:#302078"><span class="dot"></span>Candidates</button>
-            <button class="cbt-tab" role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden><span class="dot"></span>Accounts</button>
-          </div>
+          <div class="cbt-shell">
+          <nav class="cbt-tabs" role="tablist" aria-label="CBT sections">
+            <button class="cbt-tab" role="tab" id="t-up" aria-controls="p-up" aria-selected="true" data-tab="up" style="--c:#16a6a3">Upload</button>
+            <button class="cbt-tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-tab="ai" style="--c:#d5a43b">AI drafts</button>
+            <button class="cbt-tab" role="tab" id="t-bank" aria-controls="p-bank" aria-selected="false" data-tab="bank" style="--c:#c5b9de">Bank</button>
+            <button class="cbt-tab" role="tab" id="t-cand" aria-controls="p-cand" aria-selected="false" data-tab="cand" style="--c:#302078">Candidates</button>
+            <button class="cbt-tab" role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden>Accounts</button>
+          </nav>
 
           <div class="cbt-app-body">
           <section class="cbt-pane" role="tabpanel" id="p-up" aria-labelledby="t-up">
             <ol class="cbt-steps" aria-label="Steps"><li class="on">1 Add rows</li><li>2 Check</li><li>3 Save</li></ol>
-            <p class="sec-lead">Each row is one question. Columns: <b>class</b> (BASIC1 to JSS3), <b>subject</b>, <b>topic</b> (optional), <b>difficulty</b> (easy, medium or hard), <b>question</b>, options <b>A</b> to <b>E</b> (at least A and B), <b>answer</b> (the letter), <b>explanation</b> (optional).</p>
+            <details class="cbt-explain" style="margin-bottom:12px"><summary class="sec-lead"><b>One row per question.</b> Tap for the columns</summary>
+              <p class="sec-lead" style="margin-top:8px"><b>class</b> (BASIC1 to JSS3), <b>subject</b>, <b>topic</b> (optional), <b>difficulty</b> (easy, medium or hard), <b>question</b>, options <b>A</b> to <b>E</b> (at least A and B), <b>answer</b> (the letter), <b>explanation</b> (optional).</p></details>
             <label class="cbt-drop" id="cbt-drop" for="cbt-file" tabindex="0"><b>Drop a CSV file here</b><br><small>or tap to choose one (up to 1 MB)</small></label>
             <input type="file" id="cbt-file" accept=".csv,.txt,text/csv,text/plain" hidden>
             <div class="fld" style="margin-top:12px"><label for="cbt-text">Or paste rows (with the header line)</label><textarea class="input" id="cbt-text" rows="7" style="font-family:monospace;font-size:.9rem" placeholder="class,subject,topic,difficulty,question,A,B,C,D,E,answer,explanation"></textarea></div>
@@ -127,7 +145,7 @@
               <div class="fld"><label for="cg-level">Difficulty</label><select class="input" id="cg-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
               <div class="fld"><label for="cg-count">How many (1 to 20)</label><input class="input" id="cg-count" type="number" min="1" max="20" value="10"></div>
             </div>
-            <div style="margin-top:10px"><button class="btn btn-primary" id="cg-go" type="button">Generate drafts</button> <span id="cg-res" class="result" role="status"></span></div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary" id="cg-go" type="button">Generate drafts</button><button class="btn ghost" id="cg-status" type="button">Check AI</button> <span id="cg-res" class="result" role="status"></span></div><div id="cg-ai" style="margin-top:8px"></div>
             <div id="cg-list" style="margin-top:14px"></div>
           </section>
 
@@ -169,6 +187,7 @@
             <div id="acc-once" hidden class="card" style="margin-top:12px;padding:14px;border-left:4px solid #d5a43b"></div>
             <div id="acc-list" style="margin-top:14px"></div>
           </section>
+          </div>
           </div>
         </div>
       </div>
