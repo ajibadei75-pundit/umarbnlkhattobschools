@@ -91,7 +91,8 @@
             <a href="parent/" data-nav="parent"><strong data-i18n="signin.parent">Parent portal</strong><small data-i18n="signin.parent.d">See your children and school notices</small></a>
             <a href="bursar/" data-nav="bursar"><strong data-i18n="pt.bursar">Bursar portal</strong><small data-i18n="pt.bursar.d2">Record fees and issue receipts</small></a>
             <a href="admin/" data-nav="admin"><strong data-i18n="pt.admin">Admin portal</strong><small data-i18n="pt.admin.d2">People, classes, results and settings</small></a>
-            <a href="cbt/" data-nav="cbt"><strong>CBT</strong><small>Questions, exams and results</small></a>
+            <a href="cbt/" data-nav="cbt"><strong>CBT staff</strong><small>Question bank, exams and results</small></a>
+            <a href="cbt/exam/" data-nav="cbt-exam"><strong>CBT exam</strong><small>Pupils and teachers: sign in with your code</small></a>
             <a href="portals.html" data-nav="portals"><strong data-i18n="pt.hub.all">All portals</strong><small data-i18n="pt.hub.all.d">Which portal is for me?</small></a>
           </div>
         </div>
@@ -164,6 +165,22 @@
       </div>
     </section>
 
+
+    <section id="exams" class="section tight" aria-labelledby="exams-h">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px;border-radius:18px;background:#f3f0fa;border-left:6px solid #16a6a3">
+          <div style="max-width:620px">
+            <p style="margin:0 0 4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem;color:#16a6a3">Online assessments</p>
+            <h2 id="exams-h" style="margin:0 0 6px;font-size:1.4rem;color:#302078">Sit your exam online</h2>
+            <p style="margin:0;color:#4a4368">Pupils use the login code from their class teacher. Teachers use their code for the aptitude test. No email or password is needed.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="cbt/exam/?for=pupil">Attempt CBT exam</a>
+            <a class="btn btn-soft" href="cbt/exam/?for=teacher">Teachers' aptitude exam</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="quick" class="section tight">
       <div class="container">

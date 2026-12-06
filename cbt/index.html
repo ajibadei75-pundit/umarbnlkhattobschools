@@ -91,74 +91,24 @@
       }
       .cbt-empty{text-align:center;padding:26px 14px;color:var(--mute)}
       .cbt-empty b{display:block;color:var(--p);font-size:1.05rem;margin-bottom:4px}
-      .cp-card{background:#fff;border:1px solid #e6e1f0;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(48,32,120,.07);border-top:5px solid var(--gd)}
-      .cp-card h2{font-size:1.15rem;margin:0;color:var(--p)}
-      .cp-sub{font:700 .75rem var(--font-ui,Montserrat),system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--tl)}
-      .cp-meta{list-style:none;margin:0;padding:0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.9rem;color:var(--mute)}
-      .cp-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px}
-      .cp-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-      .cp-code{font:700 1.5rem ui-monospace,Menlo,monospace;letter-spacing:.14em;text-align:center;text-transform:uppercase}
-      .cp-label{display:block;font-weight:700;color:var(--p);margin-bottom:6px}
-      .cx-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e6e1f0;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;flex-wrap:wrap}
-      .cx-clock{font:800 1.5rem ui-monospace,Menlo,monospace;color:var(--p);background:var(--lav);padding:4px 14px;border-radius:12px}
-      .cx-clock.warn{color:#8a5a00;background:#fff4d6}
-      .cx-clock.crit{color:#fff;background:var(--bu)}
-      .cx-wrap{display:grid;gap:14px;margin-top:14px}
-      .cx-card{background:#fff;border:1px solid #e6e1f0;border-radius:16px;padding:18px}
-      .cx-meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--mute);margin-bottom:8px}
-      .cx-q{font-size:1.1rem;line-height:1.55;color:var(--ink);white-space:pre-wrap;margin:0 0 14px}
-      .cx-opts{display:grid;gap:10px}
-      .cx-opt{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 14px;border:2px solid #e6e1f0;border-radius:12px;background:#fff;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
-      .cx-opt:hover{border-color:var(--lav)}
-      .cx-opt.on{border-color:var(--p);background:#f3f0fa}
-      .cx-l{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--lav);color:var(--p)}
-      .cx-opt.on .cx-l{background:var(--p);color:#fff}
-      .cx-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
-      .cx-pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-      .cx-pn{min-height:40px;border:1px solid #d6cfe6;border-radius:9px;background:#fff;font:700 .9rem var(--font-ui,Montserrat),system-ui;color:var(--mute);cursor:pointer}
-      .cx-pn.done{background:var(--tl);border-color:var(--tl);color:#fff}
-      .cx-pn.cur{box-shadow:0 0 0 2px var(--p)}
-      @media (min-width:900px){.cx-wrap{grid-template-columns:minmax(0,1fr) 260px;align-items:start}}
+      .rs-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 10px}
+      .rs-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+      .rs-card,.rs-panel{background:#fff;border:1px solid #e6e1f0;border-radius:14px;padding:14px}
+      .rs-card b{display:block;font-size:1.4rem;color:var(--p)}
+      .rs-card span{font-size:.85rem;color:var(--mute)}
+      .rs-two{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}
+      @media (min-width:900px){.rs-two{grid-template-columns:1fr 1fr}}
+      .rs-row{display:grid;grid-template-columns:72px 1fr 44px;gap:8px;align-items:center;font-size:.85rem;margin:6px 0}
+      .rs-track{height:12px;background:#efebf7;border-radius:6px;overflow:hidden}
+      .rs-track i{display:block;height:100%;background:var(--tl)}
+      .rs-wrap{overflow-x:auto}
+      .rs-tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+      .rs-tbl th,.rs-tbl td{padding:8px;border-bottom:1px solid #efebf7;text-align:left;vertical-align:top}
+      .rs-tbl th{color:var(--p);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
       @media (prefers-reduced-motion:reduce){.cbt-pane,.cbt-bar i,.cbt-toast{animation:none;transition:none}}
     </style>
     <section class="section tight">
       <div class="container cbt">
-        <div id="cbt-pupil" class="form-card" style="max-width:460px;margin:0 auto 22px">
-          <p class="cbt-hero-kicker" style="margin:0 0 .3rem;font:700 .75rem var(--font-ui,Montserrat),system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--tl)">Pupils</p>
-          <h1 style="font-size:1.6rem;margin:0 0 .3rem">Enter your exam</h1>
-          <p class="sec-lead" style="margin-bottom:1.2rem">Type the login code your teacher gave you. No email or password is needed.</p>
-          <form id="cp-form" novalidate>
-            <label class="cp-label" for="cp-code">Login code</label>
-            <input class="input cp-code" id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX" required>
-            <div class="form-actions" style="margin-top:1rem"><button type="submit" class="btn btn-primary" id="cp-go">Enter</button></div>
-            <div class="result" id="cp-res" role="alert"></div>
-          </form>
-          <p class="muted" style="font-size:.85rem;margin:12px 0 0">Lost your code? Ask your class teacher. Each pupil has one code.</p>
-        </div>
-
-        <div id="cbt-room" class="cp-room" hidden>
-          <div class="cbt-hero"><div><h1 id="cp-hi">Hello</h1><p id="cp-cls"></p></div><div><button class="btn" id="cp-out" type="button">Sign out</button></div></div>
-          <div class="result" id="cp-note" role="status"></div>
-          <div class="cp-grid" id="cp-list" style="margin-top:14px"></div>
-        </div>
-
-        <div id="cbt-exam" hidden>
-          <div class="cx-top">
-            <div><b id="cx-title"></b><div class="muted" id="cx-sub" style="font-size:.85rem"></div></div>
-            <div class="cx-clock" id="cx-clock" aria-live="off">--:--</div>
-            <button class="btn btn-primary" id="cx-submit" type="button">Submit</button>
-          </div>
-          <div class="cx-wrap">
-            <section class="cx-card" aria-live="polite">
-              <div class="cx-meta"><span id="cx-no"></span><span id="cx-save"></span></div>
-              <p class="cx-q" id="cx-q"></p>
-              <div class="cx-opts" id="cx-opts"></div>
-              <div class="cx-nav"><button class="btn" id="cx-prev" type="button">Previous</button><button class="btn btn-primary" id="cx-next" type="button">Next</button></div>
-            </section>
-            <aside class="cx-card"><b>Questions</b><div class="cx-pal" id="cx-pal"></div><div class="muted" id="cx-count" style="margin-top:10px;font-size:.9rem"></div></aside>
-          </div>
-        </div>
-
         <div id="cbt-login" class="form-card" style="max-width:460px;margin-inline:auto">
           <h1 style="font-size:1.6rem;margin:0 0 .3rem">CBT question bank</h1>
           <p class="sec-lead" style="margin-bottom:1.2rem">Staff sign-in. CBT is separate from the school portals.</p>
@@ -183,6 +133,7 @@
             <button class="cbt-tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-tab="ai" style="--c:#d5a43b">AI drafts</button>
             <button class="cbt-tab" role="tab" id="t-bank" aria-controls="p-bank" aria-selected="false" data-tab="bank" style="--c:#c5b9de">Bank</button>
             <button class="cbt-tab" role="tab" id="t-exam" aria-controls="p-exam" aria-selected="false" data-tab="exam" style="--c:#16a6a3"><span class="dot"></span>Exams</button>
+            <button class="cbt-tab" role="tab" id="t-res" aria-controls="p-res" aria-selected="false" data-tab="res" style="--c:#302078">Results</button>
             <button class="cbt-tab" role="tab" id="t-cand" aria-controls="p-cand" aria-selected="false" data-tab="cand" style="--c:#302078">Candidates</button>
             <button class="cbt-tab" role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden>Accounts</button>
           </nav>
@@ -204,7 +155,7 @@
             <h2 style="font-size:1.2rem">Generate questions with AI</h2>
             <p class="sec-lead">Drafts only. Check every question and its answer before you save. Ticked questions are saved; unticked ones are not.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
-              <div class="fld"><label for="cg-class">Class</label><select class="input" id="cg-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select></div>
+              <div class="fld"><label for="cg-class">Class</label><select class="input" id="cg-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
               <div class="fld"><label for="cg-subject">Subject</label><input class="input" id="cg-subject" placeholder="e.g. Mathematics"></div>
               <div class="fld"><label for="cg-topic">Topic (optional)</label><input class="input" id="cg-topic" placeholder="e.g. Fractions"></div>
               <div class="fld"><label for="cg-level">Difficulty</label><select class="input" id="cg-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
@@ -218,7 +169,7 @@
             <h2 style="font-size:1.2rem">Question bank</h2>
             <p class="sec-lead">How many questions each class and subject has, by level. Use this to see gaps before writing an exam.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
-              <div class="fld"><label for="bk-class">Class</label><select class="input" id="bk-class"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select></div>
+              <div class="fld"><label for="bk-class">Class</label><select class="input" id="bk-class"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
               <button class="btn ghost" id="bk-reload" type="button">Refresh</button>
             </div>
             <div id="bk-view"></div>
@@ -231,10 +182,10 @@
             <p class="sec-lead">Each pupil gets a different random set drawn from the bank for their class and subject, with options shuffled. Check the pool first so there are enough questions.</p>
             <form id="ex-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
               <div class="fld" style="grid-column:1/-1"><label for="ex-title">Exam title</label><input class="input" id="ex-title" maxlength="120" placeholder="e.g. Basic Science CA 2"></div>
-              <div class="fld"><label for="ex-class">Class</label><select class="input" id="ex-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select></div>
+              <div class="fld"><label for="ex-class">Class</label><select class="input" id="ex-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
               <div class="fld"><label for="ex-subject">Subject</label><input class="input" id="ex-subject" maxlength="80" placeholder="e.g. Basic Science"></div>
               <div class="fld"><label for="ex-topic">Topic (optional)</label><input class="input" id="ex-topic" maxlength="200"></div>
-              <div class="fld"><label for="ex-kind">Type</label><select class="input" id="ex-kind"><option value="test">Test</option><option value="exam">Exam</option><option value="practice">Practice</option></select></div>
+              <div class="fld"><label for="ex-kind">Type</label><select class="input" id="ex-kind"><option value="test">Test</option><option value="exam">Exam</option><option value="practice">Practice</option><option value="aptitude">Aptitude</option></select></div>
               <div class="fld"><label for="ex-duration">Time (minutes)</label><input class="input" id="ex-duration" type="number" min="1" max="240" value="30"></div>
               <div class="fld"><label for="ex-open">Opens</label><input class="input" id="ex-open" type="datetime-local"></div>
               <div class="fld"><label for="ex-close">Closes</label><input class="input" id="ex-close" type="datetime-local"></div>
@@ -251,11 +202,30 @@
             <h3 style="font-size:1.05rem;margin-top:22px">Exams</h3>
             <div id="ex-list"></div>
           </section>
-          <section class="cbt-pane" role="tabpanel" id="p-cand" aria-labelledby="t-cand" hidden>
+          <section class="cbt-pane" role="tabpanel" id="p-res" aria-labelledby="t-res" hidden>
+              <p class="sec-lead">Scores, pass rate and question analysis for each exam. Pupils who have not sat it are listed too. Release results when you are ready for pupils to see their scores.</p>
+              <div class="rs-bar">
+                <div class="fld" style="min-width:220px;flex:1"><label for="rs-exam">Exam</label><select class="input" id="rs-exam"></select></div>
+                <div class="fld" style="width:130px"><label for="rs-pass">Pass mark %</label><input class="input" id="rs-pass" type="number" min="0" max="100" value="50"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rs-release" type="button" hidden>Release results to pupils</button><button class="btn ghost" id="rs-csv" type="button">Download CSV</button><button class="btn ghost" id="rs-print" type="button">Print</button></div>
+              </div>
+              <p class="muted" id="rs-note" style="margin:0 0 12px"></p>
+              <div id="rs-body">
+                <div class="rs-grid" id="rs-sum"></div>
+                <div class="rs-two">
+                  <div class="rs-panel"><b>Score distribution</b><div id="rs-dist" style="margin-top:8px"></div></div>
+                  <div class="rs-panel"><b>Pupils</b><div class="rs-wrap" id="rs-list" style="margin-top:8px"></div></div>
+                </div>
+                <h3 style="margin:18px 0 4px">Question analysis</h3>
+                <p class="muted" style="margin:0 0 8px">Difficulty is the share of pupils who got the question right. Discrimination compares the top and bottom third of scores: 0.3 or more is good. Each pupil has their own random set, so figures are per question across all sittings.</p>
+                <div class="rs-wrap" id="rs-items"></div>
+              </div>
+            </section>
+            <section class="cbt-pane" role="tabpanel" id="p-cand" aria-labelledby="t-cand" hidden>
             <h2 style="font-size:1.2rem">Candidate login codes</h2>
             <p class="sec-lead">Make login codes in bulk for a class. Paste the pupils' names (one per line) or just choose how many. Each code is shown once: print or copy the list before you leave this page.</p>
             <form id="cand-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end">
-              <div class="fld"><label for="cd-class">Class</label><select class="input" id="cd-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select></div>
+              <div class="fld"><label for="cd-class">Class</label><select class="input" id="cd-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
               <div class="fld"><label for="cd-batch">Batch (optional)</label><input class="input" id="cd-batch" placeholder="e.g. Term 1 CA"></div>
               <div class="fld"><label for="cd-count">How many (if no names)</label><input class="input" id="cd-count" type="number" min="1" max="300" value="30"></div>
             </form>
@@ -271,7 +241,7 @@
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="ro-check" type="button">Check list</button><span class="cbt-live" id="ro-live" aria-live="polite">0 pupils</span></div>
             <div id="ro-preview" style="margin-top:10px"></div>
             <h3 style="font-size:1.05rem;margin-top:22px">Codes already made</h3>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select class="input" id="cl-class" style="max-width:200px"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select><button class="btn ghost" id="cl-reload" type="button">Refresh</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select class="input" id="cl-class" style="max-width:200px"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select><button class="btn ghost" id="cl-reload" type="button">Refresh</button></div>
             <div id="cl-list"></div>
           </section>
           <section class="cbt-pane" role="tabpanel" id="p-acc" aria-labelledby="t-acc" hidden>
