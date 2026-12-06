@@ -1,6 +1,23 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/CBT",
+      "destination": "/cbt/",
+      "permanent": false
+    },
+    {
+      "source": "/CBT/",
+      "destination": "/cbt/",
+      "permanent": false
+    },
+    {
+      "source": "/Cbt",
+      "destination": "/cbt/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
