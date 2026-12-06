@@ -118,6 +118,7 @@
             <button class="cbt-tab" role="tab" id="t-up" aria-controls="p-up" aria-selected="true" data-tab="up" style="--c:#16a6a3">Upload</button>
             <button class="cbt-tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-tab="ai" style="--c:#d5a43b">AI drafts</button>
             <button class="cbt-tab" role="tab" id="t-bank" aria-controls="p-bank" aria-selected="false" data-tab="bank" style="--c:#c5b9de">Bank</button>
+            <button class="cbt-tab" role="tab" id="t-exam" aria-controls="p-exam" aria-selected="false" data-tab="exam" style="--c:#16a6a3"><span class="dot"></span>Exams</button>
             <button class="cbt-tab" role="tab" id="t-cand" aria-controls="p-cand" aria-selected="false" data-tab="cand" style="--c:#302078">Candidates</button>
             <button class="cbt-tab" role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden>Accounts</button>
           </nav>
@@ -160,6 +161,32 @@
           </section>
 
 
+
+          <section class="cbt-pane" role="tabpanel" id="p-exam" aria-labelledby="t-exam" hidden>
+            <h2 style="font-size:1.2rem">Exams</h2>
+            <p class="sec-lead">Each pupil gets a different random set drawn from the bank for their class and subject, with options shuffled. Check the pool first so there are enough questions.</p>
+            <form id="ex-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+              <div class="fld" style="grid-column:1/-1"><label for="ex-title">Exam title</label><input class="input" id="ex-title" maxlength="120" placeholder="e.g. Basic Science CA 2"></div>
+              <div class="fld"><label for="ex-class">Class</label><select class="input" id="ex-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select></div>
+              <div class="fld"><label for="ex-subject">Subject</label><input class="input" id="ex-subject" maxlength="80" placeholder="e.g. Basic Science"></div>
+              <div class="fld"><label for="ex-topic">Topic (optional)</label><input class="input" id="ex-topic" maxlength="200"></div>
+              <div class="fld"><label for="ex-kind">Type</label><select class="input" id="ex-kind"><option value="test">Test</option><option value="exam">Exam</option><option value="practice">Practice</option></select></div>
+              <div class="fld"><label for="ex-duration">Time (minutes)</label><input class="input" id="ex-duration" type="number" min="1" max="240" value="30"></div>
+              <div class="fld"><label for="ex-open">Opens</label><input class="input" id="ex-open" type="datetime-local"></div>
+              <div class="fld"><label for="ex-close">Closes</label><input class="input" id="ex-close" type="datetime-local"></div>
+              <div class="fld"><label for="ex-easy">Easy questions</label><input class="input" id="ex-easy" type="number" min="0" max="100" value="5"></div>
+              <div class="fld"><label for="ex-medium">Medium questions</label><input class="input" id="ex-medium" type="number" min="0" max="100" value="10"></div>
+              <div class="fld"><label for="ex-hard">Hard questions</label><input class="input" id="ex-hard" type="number" min="0" max="100" value="5"></div>
+              <div class="fld"><label for="ex-marks">Marks per question</label><input class="input" id="ex-marks" type="number" min="0.5" max="20" step="0.5" value="1"></div>
+              <div class="fld"><label for="ex-show">Show result to pupil</label><select class="input" id="ex-show"><option value="immediate">Straight after submit</option><option value="later" selected>When teacher releases</option><option value="never">Never</option></select></div>
+              <div class="fld"><label for="ex-attempts">Attempts allowed</label><input class="input" id="ex-attempts" type="number" min="1" max="10" value="1"></div>
+              <div class="fld" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ex-shq" checked> Shuffle questions</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ex-sho" checked> Shuffle options</label></div>
+            </form>
+            <div id="ex-pool" style="margin-top:12px"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" id="ex-check" type="button">Check question pool</button><button class="btn btn-primary" id="ex-save" type="button">Save as draft</button><button class="btn" id="ex-publish" type="button">Save and publish</button><span id="ex-res" class="result" role="status"></span></div>
+            <h3 style="font-size:1.05rem;margin-top:22px">Exams</h3>
+            <div id="ex-list"></div>
+          </section>
           <section class="cbt-pane" role="tabpanel" id="p-cand" aria-labelledby="t-cand" hidden>
             <h2 style="font-size:1.2rem">Candidate login codes</h2>
             <p class="sec-lead">Make login codes in bulk for a class. Paste the pupils' names (one per line) or just choose how many. Each code is shown once: print or copy the list before you leave this page.</p>
@@ -171,6 +198,14 @@
             <div class="fld" style="margin-top:10px"><label for="cd-names">Pupils' names (optional, one per line)</label><textarea class="input" id="cd-names" rows="4" placeholder="Aisha Bello&#10;Musa Ibrahim"></textarea></div>
             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="cd-go" type="button">Make codes</button><span id="cd-res" class="result" role="status"></span></div>
             <div id="cd-out" style="margin-top:12px"></div>
+            <h3 style="font-size:1.05rem;margin-top:22px">Import a class list</h3>
+            <p class="sec-lead">Upload the whole school list at once: one row per pupil with <b>name</b>, <b>class</b> and an optional <b>batch</b>. Each pupil gets a login code once. Download the template to see the format.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ghost" id="ro-template" type="button">Download roster template</button></div>
+            <label class="cbt-drop" id="ro-drop" for="ro-file" tabindex="0"><b>Drop the class list CSV here</b><br><small>or tap to choose one (up to 1 MB)</small></label>
+            <input type="file" id="ro-file" accept=".csv,.txt,text/csv,text/plain" hidden>
+            <div class="fld" style="margin-top:10px"><label for="ro-text">Or paste rows (with the header line)</label><textarea class="input" id="ro-text" rows="5" style="font-family:monospace;font-size:.9rem" placeholder="name,class,batch"></textarea></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="ro-check" type="button">Check list</button><span class="cbt-live" id="ro-live" aria-live="polite">0 pupils</span></div>
+            <div id="ro-preview" style="margin-top:10px"></div>
             <h3 style="font-size:1.05rem;margin-top:22px">Codes already made</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select class="input" id="cl-class" style="max-width:200px"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option></select><button class="btn ghost" id="cl-reload" type="button">Refresh</button></div>
             <div id="cl-list"></div>
