@@ -105,6 +105,11 @@
       .rs-tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
       .rs-tbl th,.rs-tbl td{padding:8px;border-bottom:1px solid #efebf7;text-align:left;vertical-align:top}
       .rs-tbl th{color:var(--p);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+      .acc-grid{display:grid;gap:14px;grid-template-columns:1fr}
+      @media (min-width:900px){.acc-grid{grid-template-columns:1fr 1fr}}
+      .acc-card{background:#fff;border:1px solid #e6e1f0;border-radius:14px;padding:16px}
+      .acc-card h3{margin:0 0 6px;color:var(--p);font-size:1.05rem}
+      .bq-grid,.bq-opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
       @media (prefers-reduced-motion:reduce){.cbt-pane,.cbt-bar i,.cbt-toast{animation:none;transition:none}}
     </style>
     <section class="section tight">
@@ -125,6 +130,7 @@
             <div><h1>CBT question bank</h1><p>Upload, generate and review questions by class and subject.</p></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cbt-template" type="button">CSV template</button><button class="btn" id="cbt-out" type="button">Sign out</button></div>
           </div>
+          <p id="cbt-who" class="muted" style="margin:0 0 10px"></p>
           <div class="cbt-stats" id="cbt-stats" aria-live="polite"></div>
 
           <div class="cbt-shell">
@@ -135,11 +141,41 @@
             <button class="cbt-tab" role="tab" id="t-exam" aria-controls="p-exam" aria-selected="false" data-tab="exam" style="--c:#16a6a3"><span class="dot"></span>Exams</button>
             <button class="cbt-tab" role="tab" id="t-res" aria-controls="p-res" aria-selected="false" data-tab="res" style="--c:#302078">Results</button>
             <button class="cbt-tab" role="tab" id="t-cand" aria-controls="p-cand" aria-selected="false" data-tab="cand" style="--c:#302078">Candidates</button>
-            <button class="cbt-tab" role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden>Accounts</button>
+            <button class="cbt-tab" role="tab" id="t-sub" aria-controls="p-sub" aria-selected="false" data-tab="sub" style="--c:#16a6a3">Subjects</button>
+            <button class="cbt-tab" role="tab" id="t-acc"aria-controls="p-acc" aria-selected="false" data-tab="acc" style="--c:#a52d35" hidden>Accounts</button>
           </nav>
 
-          <div class="cbt-app-body">
+          <datalist id="cbt-subjects"><option value="English Studies"></option><option value="Mathematics"></option><option value="Basic Science"></option><option value="Basic Technology"></option><option value="Social Studies"></option><option value="Civic Education"></option><option value="Cultural and Creative Arts"></option><option value="Computer Studies"></option><option value="Physical and Health Education"></option><option value="Christian Religious Studies"></option><option value="Islamic Religious Studies"></option><option value="Arabic Language"></option><option value="Hausa Language"></option><option value="Yoruba Language"></option><option value="Igbo Language"></option><option value="French"></option><option value="Home Economics"></option><option value="Agricultural Science"></option><option value="Verbal Reasoning"></option><option value="Quantitative Reasoning"></option></datalist>
+<div class="cbt-app-body">
           <section class="cbt-pane" role="tabpanel" id="p-up" aria-labelledby="t-up">
+              <div class="acc-card" style="margin-bottom:14px">
+                <h3>Add one question, with a picture or video if needed</h3>
+                <p class="muted">The picture or video appears above the question. Pictures up to 5 MB (JPG, PNG, WebP, GIF). Videos up to 25 MB (MP4 or WebM); keep videos short.</p>
+                <form id="bq-form" novalidate>
+                  <div class="bq-grid">
+                    <div class="fld"><label for="bq-class">Class</label><select class="input" id="bq-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select></div>
+                    <div class="fld"><label for="bq-subject">Subject</label><input class="input" id="bq-subject" list="cbt-subjects" required maxlength="80"></div>
+                    <div class="fld"><label for="bq-topic">Topic (optional)</label><input class="input" id="bq-topic" maxlength="80"></div>
+                    <div class="fld"><label for="bq-level">Difficulty</label><select class="input" id="bq-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+                  </div>
+                  <div class="fld" style="margin-top:10px"><label for="bq-file">Picture or video (optional)</label><input class="input" id="bq-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></div>
+                  <div id="bq-prev" style="margin:8px 0"></div>
+                  <div class="fld" style="margin-top:10px"><label for="bq-q">Question (shown under the picture or video)</label><textarea class="input" id="bq-q" rows="3" required maxlength="2000"></textarea></div>
+                  <div class="bq-opts" style="margin-top:10px">
+                    <div class="fld"><label for="bq-A">A</label><input class="input" id="bq-A" required maxlength="300"></div>
+                    <div class="fld"><label for="bq-B">B</label><input class="input" id="bq-B" required maxlength="300"></div>
+                    <div class="fld"><label for="bq-C">C (optional)</label><input class="input" id="bq-C" maxlength="300"></div>
+                    <div class="fld"><label for="bq-D">D (optional)</label><input class="input" id="bq-D" maxlength="300"></div>
+                    <div class="fld"><label for="bq-E">E (optional)</label><input class="input" id="bq-E" maxlength="300"></div>
+                  </div>
+                  <div class="bq-grid" style="margin-top:10px">
+                    <div class="fld"><label for="bq-ans">Correct answer</label><select class="input" id="bq-ans"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+                    <div class="fld"><label for="bq-expl">Explanation (optional)</label><input class="input" id="bq-expl" maxlength="600"></div>
+                  </div>
+                  <div class="form-actions" style="margin-top:10px"><button class="btn btn-primary" type="submit" id="bq-go">Save question</button></div>
+                  <div class="result" id="bq-res" role="status"></div>
+                </form>
+              </div>
             <ol class="cbt-steps" aria-label="Steps"><li class="on">1 Add rows</li><li>2 Check</li><li>3 Save</li></ol>
             <details class="cbt-explain" style="margin-bottom:12px"><summary class="sec-lead"><b>One row per question.</b> Tap for the columns</summary>
               <p class="sec-lead" style="margin-top:8px"><b>class</b> (BASIC1 to JSS3), <b>subject</b>, <b>topic</b> (optional), <b>difficulty</b> (easy, medium or hard), <b>question</b>, options <b>A</b> to <b>E</b> (at least A and B), <b>answer</b> (the letter), <b>explanation</b> (optional).</p></details>
@@ -155,7 +191,7 @@
             <h2 style="font-size:1.2rem">Generate questions with AI</h2>
             <p class="sec-lead">Drafts only. Check every question and its answer before you save. Ticked questions are saved; unticked ones are not.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
-              <div class="fld"><label for="cg-class">Class</label><select class="input" id="cg-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
+              <div class="fld"><label for="cg-class">Class</label><select class="input" id="cg-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select></div>
               <div class="fld"><label for="cg-subject">Subject</label><input class="input" id="cg-subject" placeholder="e.g. Mathematics"></div>
               <div class="fld"><label for="cg-topic">Topic (optional)</label><input class="input" id="cg-topic" placeholder="e.g. Fractions"></div>
               <div class="fld"><label for="cg-level">Difficulty</label><select class="input" id="cg-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
@@ -169,7 +205,7 @@
             <h2 style="font-size:1.2rem">Question bank</h2>
             <p class="sec-lead">How many questions each class and subject has, by level. Use this to see gaps before writing an exam.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
-              <div class="fld"><label for="bk-class">Class</label><select class="input" id="bk-class"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
+              <div class="fld"><label for="bk-class">Class</label><select class="input" id="bk-class"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select></div>
               <button class="btn ghost" id="bk-reload" type="button">Refresh</button>
             </div>
             <div id="bk-view"></div>
@@ -182,7 +218,7 @@
             <p class="sec-lead">Each pupil gets a different random set drawn from the bank for their class and subject, with options shuffled. Check the pool first so there are enough questions.</p>
             <form id="ex-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
               <div class="fld" style="grid-column:1/-1"><label for="ex-title">Exam title</label><input class="input" id="ex-title" maxlength="120" placeholder="e.g. Basic Science CA 2"></div>
-              <div class="fld"><label for="ex-class">Class</label><select class="input" id="ex-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
+              <div class="fld"><label for="ex-class">Class</label><select class="input" id="ex-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select></div>
               <div class="fld"><label for="ex-subject">Subject</label><input class="input" id="ex-subject" maxlength="80" placeholder="e.g. Basic Science"></div>
               <div class="fld"><label for="ex-topic">Topic (optional)</label><input class="input" id="ex-topic" maxlength="200"></div>
               <div class="fld"><label for="ex-kind">Type</label><select class="input" id="ex-kind"><option value="test">Test</option><option value="exam">Exam</option><option value="practice">Practice</option><option value="aptitude">Aptitude</option></select></div>
@@ -225,7 +261,7 @@
             <h2 style="font-size:1.2rem">Candidate login codes</h2>
             <p class="sec-lead">Make login codes in bulk for a class. Paste the pupils' names (one per line) or just choose how many. Each code is shown once: print or copy the list before you leave this page.</p>
             <form id="cand-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end">
-              <div class="fld"><label for="cd-class">Class</label><select class="input" id="cd-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select></div>
+              <div class="fld"><label for="cd-class">Class</label><select class="input" id="cd-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select></div>
               <div class="fld"><label for="cd-batch">Batch (optional)</label><input class="input" id="cd-batch" placeholder="e.g. Term 1 CA"></div>
               <div class="fld"><label for="cd-count">How many (if no names)</label><input class="input" id="cd-count" type="number" min="1" max="300" value="30"></div>
             </form>
@@ -241,17 +277,43 @@
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="ro-check" type="button">Check list</button><span class="cbt-live" id="ro-live" aria-live="polite">0 pupils</span></div>
             <div id="ro-preview" style="margin-top:10px"></div>
             <h3 style="font-size:1.05rem;margin-top:22px">Codes already made</h3>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select class="input" id="cl-class" style="max-width:200px"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option></select><button class="btn ghost" id="cl-reload" type="button">Refresh</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select class="input" id="cl-class" style="max-width:200px"><option value="">All classes</option><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option value="TEACHERS">TEACHERS (aptitude)</option><option value="ENTRANCE">ENTRANCE (applicants)</option></select><button class="btn ghost" id="cl-reload" type="button">Refresh</button></div>
             <div id="cl-list"></div>
+          </section>
+          <section class="cbt-pane" role="tabpanel" id="p-sub" aria-labelledby="t-sub" hidden>
+            <h2 style="font-size:1.2rem">Subjects for each class</h2>
+            <p class="sec-lead">Approved subjects are the ones teachers can be assigned and set questions for. Teachers propose new subjects for their own class; the administrator approves, adds or removes them. Removing a subject never deletes its questions.</p>
+            <div class="fld" style="max-width:280px"><label for="sub-class">Class</label><select class="input" id="sub-class"></select></div>
+            <div id="sub-list" style="margin-top:12px" aria-live="polite"></div>
+            <form id="sub-form" class="acc-card" novalidate style="margin-top:14px">
+              <h3 id="sub-form-title">Add a subject</h3>
+              <p class="muted" id="sub-form-help"></p>
+              <div class="fld"><label for="sub-name">Subject name</label><input class="input" id="sub-name" list="cbt-subjects" required maxlength="80" placeholder="e.g. Mathematics"></div>
+              <div class="form-actions" style="margin-top:10px"><button class="btn btn-primary" type="submit" id="sub-go">Add subject</button></div>
+              <div id="sub-res" class="result" role="status"></div>
+            </form>
           </section>
           <section class="cbt-pane" role="tabpanel" id="p-acc" aria-labelledby="t-acc" hidden>
             <h2 style="font-size:1.2rem">CBT administrator accounts</h2>
-            <p class="sec-lead">Create a login for a CBT administrator. It has access to CBT only, not to the school portals. Each password is shown once; give it to the person and ask them to keep it safe.</p>
-            <form id="acc-new" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end">
-              <div class="fld"><label for="acc-name">Full name</label><input class="input" id="acc-name" required maxlength="120"></div>
-              <div class="fld"><label for="acc-email">Email</label><input class="input" id="acc-email" type="email" required maxlength="160"></div>
-              <div><button class="btn btn-primary" type="submit" id="acc-go">Create account</button></div>
-            </form>
+            <p class="sec-lead">Assign classes and subjects to teachers, and create administrator logins. Each password is shown once; give it to the person and ask them to keep it safe.</p>
+            <div class="acc-grid">
+              <form id="acc-teach" class="acc-card" novalidate>
+                <h3>Teachers: classes and subjects for CBT</h3>
+                <p class="muted">Teachers keep their one school login. Add the teacher's school email and the subject they teach. Write <b>All subjects</b> for a class teacher. A teacher can have several subjects and classes; add lines or come back later to add more. Each teacher then sees only these in their Teacher Portal.</p>
+                <div class="fld"><label for="acc-class">Class</label><select class="input" id="acc-class"><option>BASIC1</option><option>BASIC2</option><option>BASIC3</option><option>BASIC4</option><option>BASIC5</option></select></div>
+                <div class="fld" style="margin-top:10px"><label for="acc-lines">Teacher email and subject</label><textarea class="input" id="acc-lines" rows="6" placeholder="aisha.bello@example.com, Mathematics&#10;aisha.bello@example.com, English Studies&#10;musa.ibrahim@example.com, All subjects"></textarea></div>
+                <div class="form-actions" style="margin-top:10px"><button class="btn btn-primary" type="submit" id="acc-teach-go">Assign to teachers</button></div>
+                <div id="acc-teach-res" class="result" role="status"></div>
+              </form>
+              <form id="acc-new" class="acc-card" novalidate>
+                <h3>Administrator login</h3>
+                <p class="muted">Full CBT access: all classes, entrance and aptitude tests, accounts and results. No school-portal access.</p>
+                <div class="fld"><label for="acc-name">Full name</label><input class="input" id="acc-name" required maxlength="120"></div>
+                <div class="fld" style="margin-top:10px"><label for="acc-email">Email</label><input class="input" id="acc-email" type="email" required maxlength="160"></div>
+                <div class="form-actions" style="margin-top:10px"><button class="btn btn-primary" type="submit" id="acc-go">Create administrator</button></div>
+                <div id="acc-res" class="result" role="status"></div>
+              </form>
+            </div>
             <div id="acc-res" class="result" role="status" style="margin-top:8px"></div>
             <div id="acc-once" hidden class="card" style="margin-top:12px;padding:14px;border-left:4px solid #d5a43b"></div>
             <div id="acc-list" style="margin-top:14px"></div>

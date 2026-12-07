@@ -103,6 +103,7 @@
       .cx-clock{font:800 1.5rem ui-monospace,Menlo,monospace;color:var(--p);background:var(--lav);padding:4px 14px;border-radius:12px}
       .cx-clock.warn{color:#8a5a00;background:#fff4d6}
       .cx-clock.crit{color:#fff;background:var(--bu)}
+      .cx-media{display:block;max-width:100%;max-height:360px;border-radius:12px;margin:0 0 12px;background:#f3f0fa}
       .cx-wrap{display:grid;gap:14px;margin-top:14px}
       .cx-card{background:#fff;border:1px solid #e6e1f0;border-radius:16px;padding:18px}
       .cx-meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--mute);margin-bottom:8px}
@@ -151,6 +152,7 @@
           <div class="cx-wrap">
             <section class="cx-card" aria-live="polite">
               <div class="cx-meta"><span id="cx-no"></span><span id="cx-save"></span></div>
+              <div id="cx-media"></div>
               <p class="cx-q" id="cx-q"></p>
               <div class="cx-opts" id="cx-opts"></div>
               <div class="cx-nav"><button class="btn" id="cx-prev" type="button">Previous</button><button class="btn btn-primary" id="cx-next" type="button">Next</button></div>
